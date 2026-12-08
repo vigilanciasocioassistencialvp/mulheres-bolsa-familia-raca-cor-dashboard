@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Mulheres beneficiárias do Bolsa Família por raça/cor — Vale do Paraíso/RO</title>
+<meta name="description" content="Mulheres beneficiárias do Programa Bolsa Família por raça/cor, a cada mês, de março de 2023 a novembro de 2026. Os valores são o estoque de beneficiárias no mês — não somar meses.">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f3eee2; --surface:#fbf8ef; --surface-deep:#e7ddc4;
+    --text:#262a18; --dim:#6a6a52; --border:#d3c8a4;
+    --accent:#3a4423; --accent-deep:#3a4423; --accent-ink:#ffffff;
+    --hi:#c2187b; --hi-bg:#ff2d8f; --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d2013; --surface:#282b1a; --surface-deep:#3c4227;
+      --text:#f2eeda; --dim:#b0b294; --border:#4a4f31;
+      --accent:#a9bc72; --accent-deep:#c3d48f; --accent-ink:#ffffff;
+      --hi:#ff2d8f; --hi-bg:#ff2d8f;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+  .font-display{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+  main{max-width:768px;margin:0 auto;padding:0 16px 40px}
+  @media (min-width:640px){main{padding:0 24px 48px}}
+  header{padding-top:24px}
+  .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--hi)}
+  h1{font-size:30px;line-height:1.2;font-weight:600;margin-top:8px}
+  @media (min-width:640px){h1{font-size:36px}}
+  .lede{margin-top:8px;font-size:14px;color:var(--dim);max-width:62ch}
+  section.card{background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:16px}
+  @media (min-width:640px){section.card{padding:24px}}
+  section.card h2{font-size:20px;font-weight:600}
+  section.card .sub{margin-top:4px;font-size:14px;color:var(--dim)}
+  .hero-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+  .hero-head h2{font-size:14px;font-weight:600;color:var(--dim)}
+  .hero-head h2 strong{color:var(--text)}
+  .hero-value{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;margin-top:12px}
+  .hero-value .big{font-size:60px;line-height:1;font-weight:600;color:var(--accent-deep)}
+  .hero-value .cap{padding-bottom:6px;font-size:14px;color:var(--dim);max-width:26ch}
+  .hero-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  .hero-split .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+  .hero-split .num{font-size:30px;font-weight:600;margin-top:4px}
+  .hero-split .unit{font-size:12px;color:var(--dim)}
+  dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  @media (min-width:640px){dl.stats{grid-template-columns:repeat(4,1fr)}}
+  dl.stats dt{font-size:12px;color:var(--dim)}
+  dl.stats dd{margin-top:2px;font-size:14px;font-weight:600}
+  .note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--dim)}
+  .filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:32px}
+  .filter .flabel{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-right:2px}
+  .chip{border:1px solid transparent;border-radius:999px;padding:8px 14px;min-height:36px;font-size:14px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--accent-deep);font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .chip:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+  .chart-wrap{margin-top:16px;position:relative}
+  svg.chart{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:12px;color:var(--dim)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{display:inline-block;width:14px;height:10px;border-radius:2px;flex:none}
+  .tooltip{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--text);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;white-space:nowrap;z-index:5;transform:translate(-50%,calc(-100% - 10px))}
+  .tooltip b{font-size:13px}
+  .tooltip .tt-dim{opacity:.75}
+  .table-scroll{overflow-x:auto;margin-top:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+  thead th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rowhead{text-align:left;font-weight:500}
+  .rowhead .sub2,.cellsub{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+  .strong{font-weight:600}
+  .gap-note{font-size:12px;font-style:italic;color:var(--dim)}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .bar-row:last-child{border-bottom:0}
+  .bar-row .blbl{font-weight:500}
+  .bar-track{height:18px;background:var(--surface-deep);border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:4px}
+  .bar-row .bnum{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .bar-row .bnum .pct{display:block;font-size:11px;font-weight:400;color:var(--dim)}
+  @media (max-width:480px){table{font-size:13px}th,td{padding:7px 4px}.bar-row{grid-template-columns:92px 1fr 56px}}
+  footer{margin-top:24px;padding:0 4px;font-size:12px;line-height:1.7;color:var(--dim)}
+  footer a{color:var(--accent-deep);font-weight:500}
+  a{display:inline-block;padding:2px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Proteção Social Básica · Bolsa Família</p>
+    <h1 class="font-display">Mulheres beneficiárias do Bolsa Família por raça/cor</h1>
+    <p class="lede">Mulheres beneficiárias do Programa Bolsa Família por raça/cor, a cada mês, de março de 2023 a novembro de 2026. Os valores são o estoque de beneficiárias no mês — não somar meses.</p>
+  </header>
+
+  <section class="card" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h2 id="hero-title">Último mês com dados · <strong>novembro de 2026</strong></h2>
+    </div>
+    <div class="hero-value">
+      <span class="big font-display">724</span>
+      <span class="cap">pessoas no mês — total do indicador</span>
+    </div>
+    <div class="hero-split">
+<div><p class="lbl"><span class="dot" style="background:#c2187b"></span>Pardas</p><p class="num font-display">515</p><p class="unit">71.1% do total no mês</p></div>
+<div><p class="lbl"><span class="dot" style="background:#ff2d8f"></span>Brancas</p><p class="num font-display">175</p><p class="unit">24.2% do total no mês</p></div>
+    </div>
+    <dl class="stats">
+      <div><dt>Média mensal</dt><dd>819,5</dd></div>
+      <div><dt>Maior mês</dt><dd>972 · mar/2023</dd></div>
+      <div><dt>Menor mês</dt><dd>700 · ago/2026</dd></div>
+      <div><dt>Meses com dados</dt><dd>40</dd></div>
+    </dl>
+    <p class="note">A categoria “sem informação sobre raça/cor” está zerada em todos os meses da série e aparece na tabela; no último mês (nov/2026) também é zero. Faltam na fonte os meses de abril a julho de 2023 e maio de 2025.</p>
+  </section>
+
+  <div class="filter" role="group" aria-label="Filtrar por ano">
+    <span class="flabel">Ver período:</span>
+    <button type="button" class="chip" data-year="all" aria-pressed="true">Série completa</button><button type="button" class="chip" data-year="2023" aria-pressed="false">2023</button><button type="button" class="chip" data-year="2024" aria-pressed="false">2024</button><button type="button" class="chip" data-year="2025" aria-pressed="false">2025</button><button type="button" class="chip" data-year="2026" aria-pressed="false">2026</button>
+  </div>
+
+  <section class="card" aria-labelledby="chart1-title">
+    <h2 class="font-display" id="chart1-title">Total por mês</h2>
+    <p class="sub" id="chart1-note"></p>
+    <div class="chart-wrap">
+      <div id="chart1"></div>
+      <div class="tooltip" id="tip1" role="status"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="dist-title">
+    <h2 class="font-display" id="dist-title">Como o total se divide em novembro de 2026</h2>
+    <p class="sub">Distribuição do último mês com dados, por categoria.</p>
+    <div style="margin-top:12px">
+<div class="bar-row"><span class="blbl">Brancas</span><span class="bar-track"><span class="bar-fill" style="display:block;width:34.0%;background:#ff2d8f"></span></span><span class="bnum">175<span class="pct">24.2%</span></span></div>
+<div class="bar-row"><span class="blbl">Pretas</span><span class="bar-track"><span class="bar-fill" style="display:block;width:5.6%;background:#8e2a5c"></span></span><span class="bnum">29<span class="pct">4.0%</span></span></div>
+<div class="bar-row"><span class="blbl">Pardas</span><span class="bar-track"><span class="bar-fill" style="display:block;width:100.0%;background:#c2187b"></span></span><span class="bnum">515<span class="pct">71.1%</span></span></div>
+<div class="bar-row"><span class="blbl">Amarelas</span><span class="bar-track"><span class="bar-fill" style="display:block;width:0.6%;background:#e58bb8"></span></span><span class="bnum">3<span class="pct">0.4%</span></span></div>
+<div class="bar-row"><span class="blbl">Indígenas</span><span class="bar-track"><span class="bar-fill" style="display:block;width:0.4%;background:#6b4a5e"></span></span><span class="bnum">2<span class="pct">0.3%</span></span></div>
+<div class="bar-row"><span class="blbl">Sem informação</span><span class="bar-track"><span class="bar-fill" style="display:block;width:0.0%;background:#b9b09a"></span></span><span class="bnum">0<span class="pct">0.0%</span></span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="annual-title">
+    <h2 class="font-display" id="annual-title">Resumo por ano</h2>
+    <p class="sub">Médias mensais de cada ano, calculadas sobre os meses com registro na fonte.</p>
+    <div class="table-scroll" style="margin-top:0">
+    <table>
+      <thead><tr><th scope="col">Ano</th><th scope="col" class="num">Média/mês</th><th scope="col" class="num">Maior mês</th><th scope="col" class="num">Menor mês</th></tr></thead>
+      <tbody id="annual-body"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="monthly-title">
+    <h2 class="font-display" id="monthly-title">Detalhamento mês a mês</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Mês</th><th scope="col" class="num">Brancas</th><th scope="col" class="num">Pretas</th><th scope="col" class="num">Pardas</th><th scope="col" class="num">Amarelas</th><th scope="col" class="num">Indígenas</th><th scope="col" class="num">Sem informação</th><th scope="col" class="num">Total</th></tr></thead>
+      <tbody id="monthly-body"></tbody>
+    </table>
+    </div>
+    <p class="note">Meses sem registro na fonte não aparecem na linha do tempo; valores em branco nunca foram tratados como zero.</p>
+  </section>
+
+  <footer>
+    <p>Fonte: Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) — VisData, indicador “Quantidade de mulheres beneficiárias do Programa Bolsa Família, por raça/cor”, Vale do Paraíso/RO (código IBGE 110180). Dados consultados em 08/12/2026. <a href="https://visdata.mds.gov.br/vis/data3/v.php?q[]=oNOclsLerpibuKep3bV%2BgXBk05Kv2rmg2a19Zm91ZWymaX6JaV2Jl2CbbWCNrMmqc3hmc7F0s6%2BjoLycmcuppsK2iJqdtKiftHTAw6RQzZhjm3ZsmOGuoK%2BtcKDapcCzcmi9wp%2Fdom6Y7sKhX75saqtpfYmdjsPUmKWjlMnusm93rpam7J6IiaqixISpoW1ljayImp20qJ%2B0n666qpKSnJnLqabCtoinsbVYsLBpf35paL3Cn92ibsPcuaehg3Cg2qXAs3JoytagjbNqja19Z3eulqbsnoi0mJnKxm6lo5TJ7rJvd7uqp%2FWKwq%2BlocDFlM6iU8HgbaGxtJ2f657AbpmfuM%2BWy7BTv%2BC7maKxmKM82r%2B3mKB3xaKKjaXM4r%2BVqalVfOilwK9Xc7jO9hepnL6enqmdtqmj3Zqxs1eRvIGg36mbwu2yp1y4p5%2FtmsBumZLFxpnToJwgHL%2BdnbtVnuhZncCmlMnCoMtddcznwJVcjpanPOa5t5hQqNaU2LGcwdyxmVysmlrmrrm2nJ%2B81FPanqXB3MBUnq2jn9%2BisLf6zsnKlN1dl8ybnaarr6eb5pptkKaZysJTsJ6gICi5nZ1rhq%2Fap8G3m467xlPOolPK8LmcobqarZmauq%2BpksPCpoqfmMvgs52fsfjb66KuwVeRxoGD3Kyaz9y6lVyKpKbsmm2UmJoaDp%2FTnlau8K6isLGZm92ebbKcTcTWn9KipcLubZ2qrPjn4J67r6pNucahz6OcwOQQ1a6xlq2Znbxuh5%2FGyKXLqpR9vbygr6lVgNqmEPujlriEhN%2BeodHksZWgrVWe3lm6w6OVvNOY3V2mwuhtnaqupKzmmhD1%2BtDGgabZn6XCm7%2BV%2F%2B%2BWadyov26ZksXGmdOgnCAcv52du1We6FmdwKaUycKgy111zOfAlVyOlqc85rm3mKnHnK%2FmuW4%3D&ag=m&codigo=110180">Ver o painel original no VisData</a> Versão pública do Observatório Socioassistencial de Vale do Paraíso/RO.</p>
+  </footer>
+</main>
+<script>
+
+"use strict";
+var DATA = [["2023-03", 207, 56, 697, 11, 1, 0, 972], ["2023-08", 209, 55, 659, 12, 1, 0, 936], ["2023-09", 211, 55, 660, 12, 1, 0, 939], ["2023-10", 216, 55, 662, 12, 1, 0, 946], ["2023-11", 213, 53, 660, 11, 1, 0, 938], ["2023-12", 212, 52, 649, 11, 1, 0, 925], ["2024-01", 211, 51, 643, 11, 1, 0, 917], ["2024-02", 203, 50, 627, 11, 1, 0, 892], ["2024-05", 210, 50, 614, 11, 1, 0, 886], ["2024-03", 207, 50, 628, 11, 1, 0, 897], ["2024-07", 201, 47, 596, 9, 1, 0, 854], ["2024-04", 209, 50, 620, 11, 1, 0, 891], ["2024-09", 202, 44, 582, 9, 1, 0, 838], ["2024-10", 201, 43, 591, 9, 1, 0, 845], ["2024-12", 200, 42, 597, 9, 1, 0, 849], ["2025-01", 199, 40, 599, 8, 1, 0, 847], ["2024-08", 201, 45, 589, 9, 1, 0, 845], ["2024-11", 200, 44, 596, 9, 1, 0, 850], ["2024-06", 206, 49, 606, 11, 1, 0, 873], ["2026-01", 182, 31, 543, 3, 1, 0, 760], ["2025-06", 191, 40, 548, 5, 1, 0, 785], ["2025-09", 183, 35, 557, 3, 1, 0, 779], ["2025-10", 174, 32, 542, 3, 1, 0, 752], ["2025-11", 172, 31, 533, 3, 1, 0, 740], ["2025-03", 199, 39, 594, 7, 1, 0, 840], ["2025-08", 184, 36, 554, 3, 1, 0, 778], ["2025-04", 196, 39, 586, 7, 1, 0, 829], ["2025-07", 183, 36, 553, 4, 1, 0, 777], ["2025-12", 183, 32, 547, 3, 1, 0, 766], ["2025-02", 200, 39, 597, 8, 1, 0, 845], ["2026-02", 168, 30, 517, 3, 1, 0, 719], ["2026-03", 175, 30, 536, 3, 1, 0, 745], ["2026-04", 178, 31, 521, 3, 1, 0, 734], ["2026-05", 171, 30, 516, 3, 1, 0, 721], ["2026-06", 170, 29, 512, 3, 2, 0, 716], ["2026-07", 169, 29, 500, 3, 2, 0, 703], ["2026-08", 168, 29, 498, 3, 2, 0, 700], ["2026-09", 167, 28, 504, 3, 2, 0, 704], ["2026-10", 174, 29, 517, 3, 2, 0, 725], ["2026-11", 175, 29, 515, 3, 2, 0, 724]];
+var CATS = ["Brancas", "Pretas", "Pardas", "Amarelas", "Ind\u00edgenas", "Sem informa\u00e7\u00e3o"];
+var BAR_COLORS = ["#ff2d8f", "#8e2a5c", "#c2187b", "#e58bb8", "#6b4a5e", "#b9b09a"];
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var MESES_ABREV = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function parts(ref){ var p = ref.split("-"); return { y: +p[0], m: +p[1] }; }
+function fullLabel(ref){ var p = parts(ref); return MESES[p.m-1] + " de " + p.y; }
+function shortLabel(ref){ var p = parts(ref); return MESES_ABREV[p.m-1] + "/" + p.y; }
+function fmtNum(v){ return v.toLocaleString("pt-BR"); }
+function fmtMedia(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:1, maximumFractionDigits:1}); }
+function totalOf(d){ return d[d.length-1]; }
+var css = getComputedStyle(document.documentElement);
+function col(name){ return css.getPropertyValue(name).trim(); }
+var currentYear = "all";
+function filtered(){
+  if (currentYear === "all") return DATA;
+  return DATA.filter(function(d){ return d[0].slice(0,4) === currentYear; });
+}
+function renderChart1(){
+  var pts = filtered();
+  var W = 720, H = 300, L = 46, R = 10, T = 26, B = 46;
+  var iw = W - L - R, ih = H - T - B;
+  var maxV = 0;
+  pts.forEach(function(d){ var t = totalOf(d); if (t !== null && t > maxV) maxV = t; });
+  var yMax = Math.ceil(maxV / 500) * 500 || 500;
+  var n = pts.length;
+  var x = function(i){ return n === 1 ? L + iw/2 : L + (iw * i) / (n - 1); };
+  var y = function(v){ return T + ih - (v / yMax) * ih; };
+  var s = "";
+  var stepG = yMax / 5;
+  for (var g = 0; g <= yMax; g += stepG){
+    var gy = y(g);
+    s += '<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="'+col("--border")+'" stroke-width="1"/>';
+    s += '<text x="'+(L-6)+'" y="'+(gy+3.5)+'" text-anchor="end" font-size="11" fill="'+col("--dim")+'">'+fmtNum(g)+'</text>';
+  }
+  var segs = [], cur = [];
+  pts.forEach(function(d,i){ if (totalOf(d) === null){ if (cur.length) segs.push(cur); cur = []; } else cur.push(i); });
+  if (cur.length) segs.push(cur);
+  segs.forEach(function(seg){
+    if (seg.length < 2) return;
+    var line = seg.map(function(i){ return x(i).toFixed(1)+","+y(totalOf(pts[i])).toFixed(1); }).join(" ");
+    var area = x(seg[0]).toFixed(1)+","+y(0)+" " + line + " " + x(seg[seg.length-1]).toFixed(1)+","+y(0);
+    s += '<polygon points="'+area+'" fill="'+col("--accent")+'" opacity="0.25"/>';
+    s += '<polyline points="'+line+'" fill="none" stroke="'+col("--accent-deep")+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  var peak = null;
+  pts.forEach(function(d,i){ if (totalOf(d) !== null && (peak === null || totalOf(d) > totalOf(pts[peak]))) peak = i; });
+  if (peak !== null){
+    var px = x(peak), py = y(totalOf(pts[peak]));
+    var anchor = px > W - 110 ? "end" : (px < 110 ? "start" : "middle");
+    s += '<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+col("--hi")+'" stroke="'+col("--surface")+'" stroke-width="2"/>';
+    s += '<text x="'+px+'" y="'+(py-12)+'" text-anchor="'+anchor+'" font-size="11.5" font-weight="700" fill="'+col("--hi")+'">Pico: '+fmtNum(totalOf(pts[peak]))+'</text>';
+  }
+  pts.forEach(function(d,i){
+    s += '<circle class="hit1" data-i="'+i+'" cx="'+x(i)+'" cy="'+(totalOf(d)===null? T+ih/2 : y(totalOf(d)))+'" r="'+Math.max(7, iw/Math.max(n,1)/2)+'" fill="transparent"/>';
+  });
+  s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="'+col("--border")+'"/>';
+  var step = n > 24 ? 6 : 1;
+  pts.forEach(function(d,i){
+    if (i % step !== 0 && i !== n-1) return;
+    s += '<text transform="rotate(-38 '+x(i)+' '+(T+ih+10)+')" x="'+x(i)+'" y="'+(T+ih+10)+'" text-anchor="end" font-size="10" fill="'+col("--dim")+'">'+shortLabel(d[0])+'</text>';
+  });
+  document.getElementById("chart1").innerHTML =
+    '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de linha do total mensal">' + s + "</svg>";
+  var note = document.getElementById("chart1-note");
+  if (peak !== null){
+    note.textContent = "Maior total do período exibido: " + fullLabel(pts[peak][0]) + ", com " + fmtNum(totalOf(pts[peak])) + " pessoas. Meses sem registro na fonte aparecem como interrupção na linha.";
+  } else {
+    note.textContent = "Meses sem registro na fonte aparecem como interrupção na linha.";
+  }
+  bindTip("chart1", "tip1", "hit1", pts, function(d){
+    return "<b>" + fullLabel(d[0]) + "</b><br>Total: " +
+      (totalOf(d) === null ? '<span class="tt-dim">sem registro na fonte</span>' : "<b>" + fmtNum(totalOf(d)) + "</b>");
+  });
+}
+function bindTip(containerId, tipId, cls, pts, htmlFn){
+  var wrap = document.getElementById(containerId).parentElement;
+  var tip = document.getElementById(tipId);
+  var hits = wrap.querySelectorAll("." + cls);
+  function show(el){
+    var d = pts[+el.getAttribute("data-i")];
+    tip.innerHTML = htmlFn(d);
+    var wr = wrap.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var cx = er.left + er.width/2 - wr.left;
+    var cy = er.top - wr.top;
+    tip.style.left = Math.max(70, Math.min(wr.width - 70, cx)) + "px";
+    tip.style.top = Math.max(46, cy) + "px";
+    tip.style.opacity = "1";
+  }
+  function hide(){ tip.style.opacity = "0"; }
+  hits.forEach(function(el){
+    el.addEventListener("pointerenter", function(){ show(el); });
+    el.addEventListener("pointerdown", function(){ show(el); });
+    el.addEventListener("pointerleave", hide);
+  });
+  wrap.addEventListener("pointerleave", hide);
+}
+function renderAnnual(){
+  var years = {};
+  DATA.forEach(function(d){
+    var y = d[0].slice(0,4);
+    if (!years[y]) years[y] = [];
+    if (totalOf(d) !== null) years[y].push(d);
+  });
+  var html = "";
+  Object.keys(years).sort().forEach(function(y){
+    var rows = years[y];
+    var avg = rows.reduce(function(a,d){return a+totalOf(d);},0)/rows.length;
+    var peak = rows.reduce(function(a,d){ return totalOf(d) > totalOf(a) ? d : a; }, rows[0]);
+    var low = rows.reduce(function(a,d){ return totalOf(d) < totalOf(a) ? d : a; }, rows[0]);
+    html += "<tr>" +
+      '<th scope="row" class="rowhead">' + y + '<span class="sub2">' + rows.length + (rows.length===1 ? " mês" : " meses") + " com registro</span></th>" +
+      '<td class="num">' + fmtMedia(avg) + "</td>" +
+      '<td class="num">' + fmtNum(totalOf(peak)) + '<span class="cellsub">' + shortLabel(peak[0]) + "</span></td>" +
+      '<td class="num">' + fmtNum(totalOf(low)) + '<span class="cellsub">' + shortLabel(low[0]) + "</span></td>" +
+      "</tr>";
+  });
+  document.getElementById("annual-body").innerHTML = html;
+}
+function renderMonthly(){
+  var pts = filtered().slice().reverse();
+  var title = document.getElementById("monthly-title");
+  title.textContent = "Detalhamento mês a mês" + (currentYear === "all" ? "" : " · " + currentYear);
+  var html = "";
+  pts.forEach(function(d){
+    html += "<tr>" + '<th scope="row" class="rowhead">' + fullLabel(d[0]) + "</th>";
+    for (var k = 1; k < d.length - 1; k++){
+      html += '<td class="num">' + (d[k]===null ? "—" : fmtNum(d[k])) + "</td>";
+    }
+    html += '<td class="num strong">' + (totalOf(d)===null ? '<span class="gap-note">sem registro</span>' : fmtNum(totalOf(d))) + "</td></tr>";
+  });
+  document.getElementById("monthly-body").innerHTML = html;
+}
+function renderAll(){ renderChart1(); renderMonthly(); }
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    currentYear = chip.getAttribute("data-year");
+    document.querySelectorAll(".chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    renderAll();
+  });
+});
+if (window.matchMedia){
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if (mq.addEventListener) mq.addEventListener("change", function(){ renderChart1(); });
+}
+renderAnnual();
+renderAll();
+</script>
+</body>
+</html>
